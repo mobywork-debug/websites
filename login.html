@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to MindVoice - Mental Health Assessment Platform">
+    <title>Login - MindVoice</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card glass-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                    <span>MindVoice</span>
+                </div>
+                <h1>Welcome Back</h1>
+                <p>Sign in to continue your mental health journey</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required
+                        autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-input"
+                        placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+
+                <div class="form-group"
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xl);">
+                    <label style="display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer;">
+                        <input type="checkbox" name="remember" id="remember">
+                        <span style="font-size: var(--font-size-sm); color: var(--text-secondary);">Remember me</span>
+                    </label>
+                    <a href="#" style="font-size: var(--font-size-sm); color: var(--primary);">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary form-submit">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="register.html">Create one now</a></p>
+                <p style="margin-top: var(--spacing-md);"><a href="index.html">← Back to home</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+
+            // Get users from localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+            // Find user by email
+            const user = users.find(u => u.email === email);
+
+            if (!user) {
+                alert('Invalid email or password. Please try again.');
+                return;
+            }
+
+            // Check password (decode the base64 encoded password)
+            const storedPassword = atob(user.password);
+            if (storedPassword !== password) {
+                alert('Invalid email or password. Please try again.');
+                return;
+            }
+
+            // Create user session
+            const userSession = {
+                id: user.id,
+                fullName: user.fullName,
+                email: user.email,
+                role: user.role
+            };
+
+            // Store session
+            localStorage.setItem('currentUser', JSON.stringify(userSession));
+            localStorage.setItem('token', 'user_' + user.id);
+
+            if (remember) {
+                localStorage.setItem('rememberMe', 'true');
+            }
+
+            // Show success message
+            showNotification('Login successful! Redirecting...', 'success');
+
+            // Redirect based on role
+            setTimeout(() => {
+                if (user.role === 'therapist') {
+                    window.location.href = 'admin.html'; // Therapists → Admin/Review Dashboard
+                } else {
+                    window.location.href = 'dashboard.html'; // Patients → Assessment Dashboard
+                }
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>

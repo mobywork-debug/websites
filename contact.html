@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact MindVoice - Get in touch with our support team">
+    <title>Contact Us - MindVoice</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </div>
+
+    <nav class="navbar glass-card"
+        style="position: sticky; top: var(--spacing-lg); margin: var(--spacing-lg) auto; max-width: 1200px; border-radius: var(--radius-xl); z-index: 1000;">
+        <div class="nav-content">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                </svg>
+                <span>MindVoice</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link" style="color: var(--primary);">Contact</a>
+                <a href="support.html" class="nav-link">Support</a>
+
+                <!-- Show when logged OUT -->
+                <span id="authButtons">
+                    <a href="login.html" class="btn-secondary">Login</a>
+                    <a href="register.html" class="btn-primary">Get Started</a>
+                </span>
+
+                <!-- Show when logged IN -->
+                <span id="userButtons" style="display: none; align-items: center; gap: var(--spacing-md);">
+                    <span id="userGreeting"
+                        style="color: var(--text-primary); font-weight: 500; font-size: var(--font-size-sm);"></span>
+                    <a href="dashboard.html" class="btn-outline">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 18px; height: 18px;">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <button onclick="logout()" class="btn-danger" style="border: none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 18px; height: 18px;">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Logout
+                    </button>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-container" style="min-height: calc(100vh - 200px);">
+        <div style="max-width: 800px; width: 100%;">
+            <div class="auth-card glass-card">
+                <div class="auth-header">
+                    <h1>Contact Us</h1>
+                    <p>Have questions or need assistance? We're here to help.</p>
+                </div>
+
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Subject</label>
+                        <select id="subject" name="subject" class="form-input" required>
+                            <option value="">Select a subject...</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="account">Account Issues</option>
+                            <option value="therapist">Therapist Inquiry</option>
+                            <option value="privacy">Privacy & Data</option>
+                            <option value="feedback">Feedback & Suggestions</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" name="message" class="form-input" rows="6"
+                            placeholder="Please describe your question or concern..." required
+                            style="resize: vertical;"></textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: var(--spacing-xl);">
+                        <label style="display: flex; align-items: flex-start; gap: var(--spacing-sm); cursor: pointer;">
+                            <input type="checkbox" name="consent" id="consent" required style="margin-top: 4px;">
+                            <span
+                                style="font-size: var(--font-size-sm); color: var(--text-secondary); line-height: 1.5;">
+                                I understand that this contact form is for general inquiries only and is not for
+                                emergency or crisis situations.
+                                For immediate mental health support, please call 999 or Samaritans at 116 123.
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary form-submit">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 20px; height: 20px;">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                        Send Message
+                    </button>
+                </form>
+
+                <div id="successMessage" class="glass-card"
+                    style="display: none; padding: var(--spacing-lg); margin-top: var(--spacing-lg); background: linear-gradient(135deg, hsla(145, 65%, 50%, 0.1), hsla(145, 65%, 40%, 0.1)); border-left: 4px solid var(--success);">
+                    <p style="color: var(--success); font-weight: 600; margin-bottom: var(--spacing-sm);">✓ Message Sent
+                        Successfully!</p>
+                    <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin: 0;">
+                        Thank you for contacting us. We'll review your message and respond within 1-2 business days.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="glass-card" style="margin-top: var(--spacing-xl); padding: var(--spacing-2xl);">
+                <h2 style="margin-bottom: var(--spacing-xl);">Other Ways to Reach Us</h2>
+
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-xl);">
+                    <div>
+                        <div
+                            style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-bottom: var(--spacing-md);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                style="width: 24px; height: 24px;">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <h3 style="margin-bottom: var(--spacing-sm);">Email Support</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">For non-urgent
+                            inquiries</p>
+                        <a href="mailto:support@mindvoice.com"
+                            style="color: var(--primary); font-weight: 600;">support@mindvoice.com</a>
+                    </div>
+
+                    <div>
+                        <div
+                            style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent), var(--primary)); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-bottom: var(--spacing-md);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                style="width: 24px; height: 24px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 6v6l4 2"></path>
+                            </svg>
+                        </div>
+                        <h3 style="margin-bottom: var(--spacing-sm);">Response Time</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">We aim to respond to
+                            all inquiries</p>
+                        <strong style="color: var(--primary);">Within 1-2 business days</strong>
+                    </div>
+
+                    <div>
+                        <div
+                            style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--secondary), var(--accent)); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-bottom: var(--spacing-md);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                style="width: 24px; height: 24px;">
+                                <path
+                                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 style="margin-bottom: var(--spacing-sm);">Live Chat (Coming Soon)</h3>
+                        <p style="color: var(--text-secondary); margin: 0;">AI chat assistant for instant help with
+                            common questions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="glass-card" style="margin-top: var(--spacing-xl); padding: var(--spacing-2xl);">
+                <h2 style="margin-bottom: var(--spacing-xl);">Frequently Asked Questions</h2>
+
+                <div style="display: flex; flex-direction: column; gap: var(--spacing-lg);">
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: var(--spacing-sm);">Is MindVoice free to use?
+                        </h3>
+                        <p style="color: var(--text-secondary); margin: 0;">
+                            Yes, patients can complete assessments for free. Therapist accounts may have different
+                            pricing tiers based on features needed.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: var(--spacing-sm);">How is my data protected?
+                        </h3>
+                        <p style="color: var(--text-secondary); margin: 0;">
+                            All data is encrypted both in transit and at rest. We follow GDPR guidelines and best
+                            practices for healthcare data security.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: var(--spacing-sm);">Can therapists see all my
+                            assessment results?</h3>
+                        <p style="color: var(--text-secondary); margin: 0;">
+                            Therapists can only see results for patients they are directly working with. You control who
+                            has access to your data.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: var(--spacing-sm);">What browsers support voice
+                            features?</h3>
+                        <p style="color: var(--text-secondary); margin: 0;">
+                            Chrome, Edge, and Safari have the best voice recognition support. Manual options are always
+                            available if voice isn't working.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: var(--spacing-sm);">What if I'm in crisis?</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                            MindVoice is not designed for emergency situations. Please contact:
+                        </p>
+                        <ul style="color: var(--text-secondary); margin-left: var(--spacing-xl); line-height: 1.8;">
+                            <li><strong>999</strong> for emergency services</li>
+                            <li><strong>111</strong> for NHS urgent care</li>
+                            <li><strong>Samaritans: 116 123</strong> for emotional support (24/7)</li>
+                            <li><strong>SHOUT: Text 85258</strong> for crisis text support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" style="margin-top: var(--spacing-3xl);">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                    <span>MindVoice</span>
+                </div>
+                <p>Empowering mental health assessment through voice technology.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="support.html">Support</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Emergency Support (UK)</h4>
+                <p class="emergency-number">111 - NHS Urgent Care</p>
+                <p class="emergency-number">999 - Emergency Services</p>
+                <p class="emergency-number">116 123 - Samaritans</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MindVoice. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                // In production, this would send to backend
+                // For now, show success message
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                // Show success message
+                document.getElementById('contactForm').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+
+                // Reset form after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('contactForm').reset();
+                    document.getElementById('contactForm').style.display = 'block';
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+
+            } catch (error) {
+                // If API not available, still show success (demo mode)
+                console.log('Contact form submitted (demo mode):', formData);
+                document.getElementById('contactForm').style.display = '= none';
+                document.getElementById('successMessage').style.display = 'block';
+
+                setTimeout(() => {
+                    document.getElementById('contactForm').reset();
+                    document.getElementById('contactForm').style.display = 'block';
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
+    <script>
+        // Update navigation based on login status
+        function updateNavigation() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+
+            const authButtons = document.getElementById('authButtons');
+            const userButtons = document.getElementById('userButtons');
+            const userGreeting = document.getElementById('userGreeting');
+
+            if (token && user) {
+                // User is logged in
+                authButtons.style.display = 'none';
+                userButtons.style.display = 'flex';
+
+                // Show user's name
+                const displayName = user.fullName || user.name || user.email.split('@')[0];
+                userGreeting.textContent = `Hello, ${displayName}`;
+            } else {
+                // User is logged out
+                authButtons.style.display = 'flex';
+                authButtons.style.gap = 'var(--spacing-sm)';
+                userButtons.style.display = 'none';
+            }
+        }
+
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', updateNavigation);
+    </script>
+</body>
+
+</html>

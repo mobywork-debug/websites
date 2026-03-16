@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your assessment results">
+    <title>Results - MindVoice Demo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </div>
+
+    <div class="results-container">
+        <div class="results-content">
+            <div class="results-header">
+                <h1 id="assessmentName">Assessment Results</h1>
+                <p style="color: var(--text-secondary); margin: 0;">
+                    Demo Mode - <span id="completedDate"></span>
+                </p>
+            </div>
+
+            <!-- Demo Notice -->
+            <div class="glass-card"
+                style="padding: var(--spacing-xl); margin-bottom: var(--spacing-2xl); background: linear-gradient(135deg, hsla(195, 85%, 50%, 0.1), hsla(260, 70%, 55%, 0.1)); border-left: 4px solid var(--primary);">
+                <p style="color: var(--primary); font-weight: 600; margin-bottom: var(--spacing-sm);">📌 Demo Mode</p>
+                <p style="color: var(--text-secondary); margin: 0; font-size: var(--font-size-sm);">
+                    These results are from a demo assessment and were not saved.
+                    <a href="register.html" style="color: var(--primary); font-weight: 600;">Create a free account</a>
+                    to save your results and track your mental health over time.
+                </p>
+            </div>
+
+            <!-- Score Display -->
+            <div class="score-display glass-card">
+                <div class="score-label">Your Score</div>
+                <div class="score-number" id="scoreNumber">0</div>
+                <div
+                    style="color: var(--text-secondary); font-size: var(--font-size-lg); margin-bottom: var(--spacing-lg);">
+                    out of <span id="maxScore">27</span>
+                </div>
+                <div class="severity-level" id="severityLevel"></div>
+            </div>
+
+            <!-- Interpretation -->
+            <div class="interpretation-section glass-card">
+                <h3>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 24px; height: 24px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm); color: var(--primary);">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4"></path>
+                        <path d="M12 8h.01"></path>
+                    </svg>
+                    What This Means
+                </h3>
+                <p id="interpretationText"
+                    style="color: var(--text-secondary); line-height: 1.7; font-size: var(--font-size-lg);"></p>
+
+                <div
+                    style="margin-top: var(--spacing-xl); padding: var(--spacing-lg); background: linear-gradient(135deg, hsla(195, 85%, 50%, 0.1), hsla(260, 70%, 55%, 0.1)); border-radius: var(--radius-md); border-left: 4px solid var(--primary);">
+                    <p style="margin: 0; color: var(--text-secondary); font-size: var(--font-size-sm);">
+                        <strong style="color: var(--text-primary);">Important:</strong> This assessment is a screening
+                        tool and not a diagnostic instrument.
+                        Please consult with a qualified mental health professional for a comprehensive evaluation and
+                        personalized treatment plan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Treatment Recommendations -->
+            <div class="recommendations-section glass-card">
+                <h3>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 24px; height: 24px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm); color: var(--primary);">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    Recommended Treatment Options
+                </h3>
+                <p style="color: var(--text-secondary); margin-bottom: var(--spacing-xl);">
+                    Based on your results, here are some evidence-based treatment approaches that may help:
+                </p>
+
+                <div id="treatmentOptions">
+                    <!-- Treatment options will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Crisis Support (Conditional) -->
+            <div id="crisisSupport" class="glass-card"
+                style="display: none; padding: var(--spacing-2xl); background: linear-gradient(135deg, hsla(5, 75%, 55%, 0.1), hsla(25, 85%, 55%, 0.1)); border: 2px solid var(--danger); margin-top: var(--spacing-xl);">
+                <h3 style="color: var(--danger); margin-bottom: var(--spacing-lg);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm);">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    Immediate Support Available (UK)
+                </h3>
+                <p style="color: var(--text-secondary); margin-bottom: var(--spacing-xl);">
+                    Your responses indicate you may be experiencing significant distress. Please know that help is
+                    available 24/7,
+                    and reaching out is a sign of strength.
+                </p>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg);">
+                    <div>
+                        <strong
+                            style="display: block; color: var(--text-primary); margin-bottom: var(--spacing-sm); font-size: var(--font-size-lg);">
+                            999 - Emergency Services
+                        </strong>
+                        <p
+                            style="color: var(--text-secondary); margin-bottom: var(--spacing-sm); font-size: var(--font-size-sm);">
+                            For immediate danger</p>
+                        <a href="tel:999" class="btn-danger" style="width: 100%; justify-content: center;">Call 999</a>
+                    </div>
+                    <div>
+                        <strong
+                            style="display: block; color: var(--text-primary); margin-bottom: var(--spacing-sm); font-size: var(--font-size-lg);">
+                            Samaritans: 116 123
+                        </strong>
+                        <p
+                            style="color: var(--text-secondary); margin-bottom: var(--spacing-sm); font-size: var(--font-size-sm);">
+                            24/7 free and confidential support</p>
+                        <a href="tel:116123" class="btn-danger" style="width: 100%; justify-content: center;">Call 116
+                            123</a>
+                    </div>
+                    <div>
+                        <strong
+                            style="display: block; color: var(--text-primary); margin-bottom: var(--spacing-sm); font-size: var(--font-size-lg);">
+                            SHOUT: Text 85258
+                        </strong>
+                        <p
+                            style="color: var(--text-secondary); margin-bottom: var(--spacing-sm); font-size: var(--font-size-sm);">
+                            Crisis text support</p>
+                        <a href="sms:85258" class="btn-danger" style="width: 100%; justify-content: center;">Text
+                            85258</a>
+                    </div>
+                </div>
+                <div style="margin-top: var(--spacing-lg);">
+                    <a href="support.html" class="btn-outline">View All Support Resources</a>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="results-actions">
+                <button class="btn-outline" onclick="window.location.href='demo-dashboard.html'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 20px; height: 20px;">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    </svg>
+                    Try Another Assessment
+                </button>
+                <button class="btn-primary" onclick="window.location.href='register.html'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 20px; height: 20px;">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="8.5" cy="7" r="4"></circle>
+                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                    </svg>
+                    Create Account to Save Results
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function initTheme() {
+            const themeToggle = document.getElementById('themeToggle');
+            const savedTheme = localStorage.getItem('theme') || 'light';
+
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    const currentTheme = document.documentElement.getAttribute('data-theme');
+                    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+                    document.documentElement.setAttribute('data-theme', newTheme);
+                    localStorage.setItem('theme', newTheme);
+                });
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            return date.toLocaleDateString('en-GB', options);
+        }
+
+        function loadResults() {
+            const resultsData = localStorage.getItem('demoResults');
+            if (!resultsData) {
+                window.location.href = 'demo-dashboard.html';
+                return;
+            }
+
+            const results = JSON.parse(resultsData);
+            displayResults(results);
+        }
+
+        function displayResults(results) {
+            // Update header
+            document.getElementById('assessmentName').textContent = `${results.questionnaireName} Results`;
+            document.getElementById('completedDate').textContent = formatDate(new Date().toISOString());
+
+            // Display score
+            document.getElementById('scoreNumber').textContent = results.total;
+            document.getElementById('maxScore').textContent = results.maxScore;
+
+            // Display severity
+            const severityEl = document.getElementById('severityLevel');
+            severityEl.textContent = results.level;
+            severityEl.className = `severity-level severity-${results.severity}`;
+            severityEl.style.background = results.color;
+
+            // Display interpretation
+            document.getElementById('interpretationText').textContent = results.interpretation;
+
+            // Display treatment options
+            const treatmentContainer = document.getElementById('treatmentOptions');
+            if (results.treatmentOptions) {
+                treatmentContainer.innerHTML = results.treatmentOptions.map((option, index) => `
+                    <div class="recommendation-item" style="${index > 0 ? '' : 'margin-top: 0;'}">
+                        <h4>${option.title}</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">${option.description}</p>
+                        <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;">${option.details}</p>
+                    </div>
+                `).join('');
+            }
+
+            // Show crisis support if severe
+            if (results.severity === 'severe' || results.severity === 'very-severe') {
+                document.getElementById('crisisSupport').style.display = 'block';
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadResults();
+        });
+    </script>
+</body>
+
+</html>

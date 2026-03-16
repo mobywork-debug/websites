@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="About MindVoice - Learn how our voice-based mental health assessment platform works">
+    <title>About - MindVoice</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </div>
+
+    <nav class="navbar glass-card"
+        style="position: sticky; top: var(--spacing-lg); margin: var(--spacing-lg) auto; max-width: 1200px; border-radius: var(--radius-xl); z-index: 1000;">
+        <div class="nav-content">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                </svg>
+                <span>MindVoice</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link" style="color: var(--primary);">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="support.html" class="nav-link">Support</a>
+
+                <!-- Show when logged OUT -->
+                <span id="authButtons">
+                    <a href="login.html" class="btn-secondary">Login</a>
+                    <a href="register.html" class="btn-primary">Get Started</a>
+                </span>
+
+                <!-- Show when logged IN -->
+                <span id="userButtons" style="display: none; align-items: center; gap: var(--spacing-md);">
+                    <span id="userGreeting"
+                        style="color: var(--text-primary); font-weight: 500; font-size: var(--font-size-sm);"></span>
+                    <a href="dashboard.html" class="btn-outline">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 18px; height: 18px;">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <button onclick="logout()" class="btn-danger" style="border: none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 18px; height: 18px;">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Logout
+                    </button>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="results-container">
+        <div class="results-content">
+            <!-- Header -->
+            <div class="results-header">
+                <h1>About MindVoice</h1>
+                <p style="color: var(--text-secondary); margin: 0; font-size: var(--font-size-lg);">
+                    Reimagining mental health assessment through voice technology and empathetic design
+                </p>
+            </div>
+
+            <!-- Mission Section -->
+            <div class="interpretation-section glass-card">
+                <h2 style="margin-bottom: var(--spacing-lg);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm); color: var(--primary);">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                    Our Mission
+                </h2>
+                <p
+                    style="color: var(--text-secondary); line-height: 1.8; font-size: var(--font-size-lg); margin-bottom: var(--spacing-lg);">
+                    MindVoice was created to make mental health assessment more accessible, comfortable, and human. We
+                    believe that seeking help for mental health concerns shouldn't feel clinical or intimidating. By
+                    combining clinically validated questionnaires with natural voice interaction and empathetic design,
+                    we're creating a new standard for mental health screening.
+                </p>
+                <p style="color: var(--text-secondary); line-height: 1.8; font-size: var(--font-size-lg); margin: 0;">
+                    Our platform serves as a bridge between individuals seeking to understand their mental health and
+                    the professional care they may need, making the first step toward wellness easier and more
+                    welcoming.
+                </p>
+            </div>
+
+            <!-- How It Works -->
+            <div class="recommendations-section glass-card">
+                <h2 style="margin-bottom: var(--spacing-lg);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm); color: var(--primary);">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    How MindVoice Works
+                </h2>
+
+                <div class="recommendation-item">
+                    <h3>1. Voice-Based Assessment</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        Unlike traditional forms, MindVoice uses conversational voice technology to guide you through
+                        standardized mental health questionnaires. Simply speak your answers naturally – no typing
+                        required.
+                    </p>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;">
+                        Don't have a microphone or prefer not to use voice? Manual options are always available as a
+                        backup.
+                    </p>
+                </div>
+
+                <div class="recommendation-item">
+                    <h3>2. Clinically Validated Questionnaires</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        We use three widely recognized screening tools:
+                    </p>
+                    <ul
+                        style="color: var(--text-secondary); margin-left: var(--spacing-xl); margin-bottom: var(--spacing-sm);">
+                        <li><strong>PHQ-9</strong> - Measures depression severity</li>
+                        <li><strong>GAD-7</strong> - Screens for anxiety disorders</li>
+                        <li><strong>PCL-5</strong> - Assesses PTSD symptoms</li>
+                    </ul>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;">
+                        Questions are reworded in empathetic, conversational language while maintaining clinical
+                        accuracy.
+                    </p>
+                </div>
+
+                <div class="recommendation-item">
+                    <h3>3. Instant Results & Recommendations</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        After completing an assessment, you'll receive:
+                    </p>
+                    <ul style="color: var(--text-secondary); margin-left: var(--spacing-xl); margin: 0;">
+                        <li>Your score and severity level</li>
+                        <li>A clear interpretation of what your score means</li>
+                        <li>Evidence-based treatment recommendations</li>
+                        <li>Crisis resources if needed</li>
+                    </ul>
+                </div>
+
+                <div class="recommendation-item">
+                    <h3>4. Track Progress Over Time</h3>
+                    <p style="color: var(--text-secondary); margin: 0;">
+                        All your assessments are securely stored so you can monitor your mental health journey. View
+                        your history, track changes, and share results with healthcare providers if you choose.
+                    </p>
+                </div>
+
+                <div class="recommendation-item" style="margin-bottom: 0;">
+                    <h3>5. Professional Support Connection</h3>
+                    <p style="color: var(--text-secondary); margin: 0;">
+                        Therapists can review your assessment results, schedule sessions, and provide personalized
+                        guidance through our secure platform – creating a seamless bridge between self-assessment and
+                        professional care.
+                    </p>
+                </div>
+            </div>
+
+            <!-- User Roles -->
+            <div class="interpretation-section glass-card">
+                <h2 style="margin-bottom: var(--spacing-lg);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm); color: var(--primary);">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    Patients vs. Therapists
+                </h2>
+
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-xl); margin-top: var(--spacing-xl);">
+                    <div
+                        style="padding: var(--spacing-xl); background: linear-gradient(135deg, hsla(195, 85%, 50%, 0.1), hsla(260, 70%, 55%, 0.1)); border-radius: var(--radius-lg); border-left: 4px solid var(--primary);">
+                        <h3 style="margin-bottom: var(--spacing-md);">For Patients</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-md);">As a patient, you
+                            can:</p>
+                        <ul style="color: var(--text-secondary); margin-left: var(--spacing-lg); line-height: 1.8;">
+                            <li>Complete voice-guided assessments</li>
+                            <li>View your assessment history and scores</li>
+                            <li>Track your mental health over time</li>
+                            <li>See upcoming therapy sessions</li>
+                            <li>Chat with our AI support assistant</li>
+                            <li>Access crisis and self-help resources</li>
+                            <li>Receive messages from your therapist</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        style="padding: var(--spacing-xl); background: linear-gradient(135deg, hsla(330, 65%, 55%, 0.1), hsla(260, 70%, 55%, 0.1)); border-radius: var(--radius-lg); border-left: 4px solid var(--secondary);">
+                        <h3 style="margin-bottom: var(--spacing-md);">For Therapists</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-md);">As a therapist, you
+                            can:</p>
+                        <ul style="color: var(--text-secondary); margin-left: var(--spacing-lg); line-height: 1.8;">
+                            <li>View all patients who've taken assessments</li>
+                            <li>Review detailed scores and severity levels</li>
+                            <li>Track patient progress over time</li>
+                            <li>Schedule and manage therapy sessions</li>
+                            <li>Send personalized messages and recommendations</li>
+                            <li>Identify high-priority cases</li>
+                            <li>Monitor treatment effectiveness</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clinical Assessments -->
+            <div class="recommendations-section glass-card">
+                <h2 style="margin-bottom: var(--spacing-lg);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm); color: var(--primary);">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    Our Clinical Assessments
+                </h2>
+
+                <div class="recommendation-item">
+                    <h3>PHQ-9: Patient Health Questionnaire (Depression)</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);"><strong>Purpose:</strong>
+                        Measures depression severity and daily functioning impact over the past two weeks.</p>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        <strong>Questions:</strong> 9 items covering mood, interest, sleep, energy, appetite,
+                        self-worth, concentration, movement, and self-harm thoughts.
+                    </p>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);"><strong>Scoring:</strong>
+                        0-27 total, categorized as Minimal (0-4), Mild (5-9), Moderate (10-14), Moderately Severe
+                        (15-19), or Severe (20-27).</p>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;"><strong>Clinical
+                            Use:</strong> Widely used in primary care and mental health settings. Scores ≥10 typically
+                        warrant professional evaluation.</p>
+                </div>
+
+                <div class="recommendation-item">
+                    <h3>GAD-7: Generalized Anxiety Disorder Scale</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);"><strong>Purpose:</strong>
+                        Screens for generalized anxiety disorder and measures anxiety severity over the past two weeks.
+                    </p>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        <strong>Questions:</strong> 7 items about nervousness, worry control, excessive worry,
+                        relaxation difficulty, restlessness, irritability, and fear.
+                    </p>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);"><strong>Scoring:</strong>
+                        0-21 total, categorized as Minimal (0-4), Mild (5-9), Moderate (10-14), or Severe (15-21).</p>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;"><strong>Clinical
+                            Use:</strong> Effective screening tool for anxiety disorders. Scores ≥10 suggest clinically
+                        significant anxiety.</p>
+                </div>
+
+                <div class="recommendation-item" style="margin-bottom: 0;">
+                    <h3>PCL-5: PTSD Checklist for DSM-5</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);"><strong>Purpose:</strong>
+                        Assesses post-traumatic stress disorder symptoms related to a specific traumatic event over the
+                        past month.</p>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        <strong>Questions:</strong> 20 items across four symptom clusters: Intrusion (memories,
+                        nightmares, flashbacks), Avoidance (of thoughts and reminders), Negative Cognition/Mood
+                        (beliefs, blame, emotions, disconnection), and Arousal/Reactivity (irritability, hypervigilance,
+                        startle response).
+                    </p>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);"><strong>Scoring:</strong>
+                        0-80 total. Scores ≥33 suggest probable PTSD warranting clinical evaluation.</p>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;"><strong>Clinical
+                            Use:</strong> Gold standard for PTSD screening. Must be completed with reference to a
+                        specific traumatic "index event."</p>
+                </div>
+            </div>
+
+            <!-- Important Disclaimers -->
+            <div class="glass-card"
+                style="padding: var(--spacing-3xl); background: linear-gradient(135deg, hsla(40, 95%, 55%, 0.1), hsla(5, 75%, 55%, 0.1)); border: 2px solid var(--warning); margin-top: var(--spacing-xl);">
+                <h2 style="color: var(--warning); margin-bottom: var(--spacing-lg);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm);">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                        </path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    Important Information & Disclaimers
+                </h2>
+
+                <div style="margin-bottom: var(--spacing-xl);">
+                    <h3 style="margin-bottom: var(--spacing-md);">This is a Screening Tool, Not a Diagnosis</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.7; margin: 0;">
+                        MindVoice provides <strong>screening assessments only</strong>. These questionnaires help
+                        identify potential mental health concerns and their severity, but they are <strong>not
+                            diagnostic instruments</strong>. Only qualified mental health professionals can provide
+                        formal diagnoses through comprehensive clinical evaluation.
+                    </p>
+                </div>
+
+                <div style="margin-bottom: var(--spacing-xl);">
+                    <h3 style="margin-bottom: var(--spacing-md);">Professional Consultation Required</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.7; margin: 0;">
+                        Results from these assessments should be discussed with a qualified healthcare provider,
+                        therapist, or psychiatrist. Self-assessment is a valuable first step, but professional
+                        evaluation is essential for accurate diagnosis and effective treatment planning.
+                    </p>
+                </div>
+
+                <div style="margin-bottom: var(--spacing-xl);">
+                    <h3 style="margin-bottom: var(--spacing-md);">Not for Crisis Situations</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: var(--spacing-md);">
+                        MindVoice is not designed for emergency mental health situations. If you are experiencing a
+                        crisis, having thoughts of suicide or self-harm, or are in immediate danger, please contact
+                        emergency services immediately.
+                    </p>
+                    <div style="display: flex; gap: var(--spacing-lg); flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 200px;">
+                            <strong
+                                style="display: block; color: var(--text-primary); margin-bottom: var(--spacing-xs);">NHS
+                                111</strong>
+                            <span style="color: var(--text-secondary); font-size: var(--font-size-sm);">For urgent
+                                medical help</span>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <strong
+                                style="display: block; color: var(--text-primary); margin-bottom: var(--spacing-xs);">999</strong>
+                            <span style="color: var(--text-secondary); font-size: var(--font-size-sm);">For emergency
+                                services</span>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <strong
+                                style="display: block; color: var(--text-primary); margin-bottom: var(--spacing-xs);">Samaritans:
+                                116 123</strong>
+                            <span style="color: var(--text-secondary); font-size: var(--font-size-sm);">24/7 emotional
+                                support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="margin-bottom: var(--spacing-md);">Privacy & Data Security</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.7; margin: 0;">
+                        Your assessment data is stored securely and encrypted. We follow best practices for data
+                        protection and user privacy. Your information is never shared without your explicit consent,
+                        except where required by law or to prevent imminent harm.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div style="text-align: center; margin-top: var(--spacing-3xl);">
+                <h2 style="margin-bottom: var(--spacing-lg);">Ready to Take the First Step?</h2>
+                <p
+                    style="color: var(--text-secondary); font-size: var(--font-size-lg); margin-bottom: var(--spacing-2xl);">
+                    Join thousands of people who've used MindVoice to better understand their mental health.
+                </p>
+                <div style="display: flex; gap: var(--spacing-md); justify-content: center; flex-wrap: wrap;">
+                    <a href="register.html" class="btn-primary btn-large">
+                        Get Started Free
+                    </a>
+                    <a href="contact.html" class="btn-outline btn-large">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" style="margin-top: var(--spacing-3xl);">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                    <span>MindVoice</span>
+                </div>
+                <p>Empowering mental health assessment through voice technology.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="support.html">Support</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Emergency Support (UK)</h4>
+                <p class="emergency-number">111 - NHS Urgent Care</p>
+                <p class="emergency-number">999 - Emergency Services</p>
+                <p class="emergency-number">116 123 - Samaritans</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MindVoice. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Update navigation based on login status
+        function updateNavigation() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+
+            const authButtons = document.getElementById('authButtons');
+            const userButtons = document.getElementById('userButtons');
+            const userGreeting = document.getElementById('userGreeting');
+
+            if (token && user) {
+                // User is logged in
+                authButtons.style.display = 'none';
+                userButtons.style.display = 'flex';
+
+                // Show user's name
+                const displayName = user.fullName || user.name || user.email.split('@')[0];
+                userGreeting.textContent = `Hello, ${displayName}`;
+            } else {
+                // User is logged out
+                authButtons.style.display = 'flex';
+                authButtons.style.gap = 'var(--spacing-sm)';
+                userButtons.style.display = 'none';
+            }
+        }
+
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', updateNavigation);
+    </script>
+</body>
+
+</html>

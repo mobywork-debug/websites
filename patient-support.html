@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get help and support from MindVoice AI or connect with a therapist">
+    <title>Patient Support - MindVoice</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .support-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg,
+                    hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.1),
+                    hsla(330, 65%, 55%, 0.1),
+                    hsla(195, 85%, 50%, 0.1));
+            padding: var(--spacing-xl);
+        }
+
+        .support-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+            height: calc(100vh - 4rem);
+        }
+
+        @media (min-width: 768px) {
+            .support-wrapper {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .chat-section {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-header {
+            text-align: center;
+            padding: var(--spacing-xl);
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .chat-header h2 {
+            margin-bottom: var(--spacing-sm);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: var(--font-size-2xl);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--spacing-xl);
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .message {
+            display: flex;
+            gap: var(--spacing-md);
+            max-width: 85%;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: var(--accent);
+        }
+
+        .message.therapist .message-avatar {
+            background: linear-gradient(135deg, var(--secondary), hsl(330, 65%, 45%));
+        }
+
+        .message-avatar svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .message-content {
+            background: var(--bg-secondary);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            line-height: 1.6;
+            font-size: var(--font-size-sm);
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .message.therapist .message-content {
+            background: linear-gradient(135deg, hsla(330, 65%, 55%, 0.15), hsla(330, 65%, 55%, 0.25));
+            border-left: 3px solid var(--secondary);
+        }
+
+        .message-time {
+            font-size: var(--font-size-xs);
+            color: var(--text-tertiary);
+            margin-top: var(--spacing-xs);
+        }
+
+        .typing-indicator {
+            display: none;
+            gap: 6px;
+            padding: var(--spacing-md);
+        }
+
+        .typing-indicator.active {
+            display: flex;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-tertiary);
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        .chat-input-container {
+            padding: var(--spacing-lg);
+            background: var(--bg-primary);
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+            border-top: 2px solid var(--border-color);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: var(--spacing-md);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: var(--font-size-sm);
+            resize: none;
+            min-height: 44px;
+            max-height: 100px;
+            transition: all var(--transition-base);
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.1);
+        }
+
+        .send-button {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-base);
+            flex-shrink: 0;
+        }
+
+        .send-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.4);
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .send-button svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .contact-therapist-btn {
+            width: 100%;
+            padding: var(--spacing-md);
+            background: linear-gradient(135deg, var(--secondary), hsl(330, 65%, 45%));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            transition: all var(--transition-base);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+        }
+
+        .contact-therapist-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px hsla(330, 65%, 55%, 0.4);
+        }
+
+        .contact-therapist-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .help-notice {
+            padding: var(--spacing-md);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--primary);
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-3xl);
+            color: var(--text-tertiary);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: var(--spacing-md);
+            opacity: 0.5;
+        }
+
+        .back-button {
+            position: fixed;
+            top: var(--spacing-xl);
+            left: var(--spacing-xl);
+            z-index: 100;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </div>
+
+    <a href="dashboard.html" class="back-button btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+        Back to Dashboard
+    </a>
+
+    <div class="support-container">
+        <div class="support-wrapper">
+            <!-- AI Chatbot Section -->
+            <div class="chat-section glass-card">
+                <div class="chat-header">
+                    <div
+                        style="width: 60px; height: 60px; margin: 0 auto var(--spacing-md); background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 25px hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.3);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                            style="width: 32px; height: 32px;">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            <circle cx="9" cy="10" r="1" fill="white"></circle>
+                            <circle cx="15" cy="10" r="1" fill="white"></circle>
+                            <path d="M9 14s1 1 3 1 3-1 3-1"></path>
+                        </svg>
+                    </div>
+                    <h2>AI Assistant</h2>
+                    <p style="color: var(--text-secondary); margin: 0; font-size: var(--font-size-sm);">Ask me anything
+                        about your mental health</p>
+                </div>
+
+                <div class="chat-messages" id="aiMessages">
+                    <!-- AI Welcome message -->
+                    <div class="message assistant">
+                        <div class="message-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="message-content">
+                                <p style="margin: 0;">Hi! 👋 I'm your MindVoice AI Assistant. I'm here to answer
+                                    questions about mental health, assessments, and resources.</p>
+                                <p style="margin: var(--spacing-sm) 0 0 0;">If I can't help with your specific issue,
+                                    I'll help you contact a therapist directly!</p>
+                            </div>
+                            <div class="message-time" id="aiWelcomeTime"></div>
+                        </div>
+                    </div>
+
+                    <div class="typing-indicator" id="aiTyping">
+                        <div class="message-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                            </svg>
+                        </div>
+                        <div
+                            style="background: var(--bg-secondary); padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-lg); display: flex; gap: 6px;">
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="help-notice">
+                        💡 <strong>Tip:</strong> Ask me about assessments, mental health topics, or resources. If I
+                        can't help, I'll suggest contacting a therapist!
+                    </div>
+                    <div class="chat-input-wrapper">
+                        <textarea id="aiInput" class="chat-input" placeholder="Type your question here..."
+                            rows="1"></textarea>
+                        <button id="aiSendBtn" class="send-button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Therapist Messages Section -->
+            <div class="chat-section glass-card">
+                <div class="chat-header">
+                    <div
+                        style="width: 60px; height: 60px; margin: 0 auto var(--spacing-md); background: linear-gradient(135deg, var(--secondary), hsl(330, 65%, 45%)); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 25px hsla(330, 65%, 55%, 0.3);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                            style="width: 32px; height: 32px;">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h2>Therapist Chat</h2>
+                    <p style="color: var(--text-secondary); margin: 0; font-size: var(--font-size-sm);">Direct messages
+                        with your therapist</p>
+                </div>
+
+                <div class="chat-messages" id="therapistMessages">
+                    <!-- Empty state or therapist messages will appear here -->
+                    <div class="empty-state" id="emptyState">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <p style="margin: 0; font-size: var(--font-size-sm);">No messages yet</p>
+                        <p style="margin: var(--spacing-xs) 0 0 0; font-size: var(--font-size-xs);">Send a message to
+                            start a conversation with a therapist</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <button class="contact-therapist-btn" onclick="showTherapistInput()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        Contact a Therapist
+                    </button>
+                    <div class="chat-input-wrapper" id="therapistInputWrapper" style="display: none;">
+                        <textarea id="therapistInput" class="chat-input"
+                            placeholder="Describe your issue to a therapist..." rows="1"></textarea>
+                        <button id="therapistSendBtn" class="send-button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Check authentication
+        const user = checkAuth();
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+
+        // Set welcome time
+        document.getElementById('aiWelcomeTime').textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+        // Auto-resize textareas
+        const aiInput = document.getElementById('aiInput');
+        const therapistInput = document.getElementById('therapistInput');
+
+        [aiInput, therapistInput].forEach(input => {
+            input.addEventListener('input', function () {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+            });
+
+            input.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    if (this === aiInput) {
+                        sendAIMessage();
+                    } else {
+                        sendTherapistMessage();
+                    }
+                }
+            });
+        });
+
+        // AI Chat functionality
+        document.getElementById('aiSendBtn').addEventListener('click', sendAIMessage);
+
+        function sendAIMessage() {
+            const message = aiInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user', 'aiMessages');
+            aiInput.value = '';
+            aiInput.style.height = 'auto';
+
+            // Show typing indicator
+            document.getElementById('aiTyping').classList.add('active');
+
+            // Simulate AI response
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                document.getElementById('aiTyping').classList.remove('active');
+                addMessage(response, 'assistant', 'aiMessages');
+
+                // Check if should suggest therapist contact
+                if (shouldContactTherapist(message)) {
+                    setTimeout(() => {
+                        addMessage("If you'd like to discuss this with a professional therapist, click the 'Contact a Therapist' button in the therapist chat section. They can provide personalized support! 💙", 'assistant', 'aiMessages');
+                    }, 1000);
+                }
+            }, 1500 + Math.random() * 1000);
+        }
+
+        // Therapist Chat functionality
+        document.getElementById('therapistSendBtn').addEventListener('click', sendTherapistMessage);
+
+        function showTherapistInput() {
+            document.getElementById('therapistInputWrapper').style.display = 'flex';
+            document.querySelector('.contact-therapist-btn').style.display = 'none';
+            therapistInput.focus();
+        }
+
+        function sendTherapistMessage() {
+            const message = therapistInput.value.trim();
+            if (!message) return;
+
+            // Remove empty state
+            const emptyState = document.getElementById('emptyState');
+            if (emptyState) {
+                emptyState.remove();
+            }
+
+            addMessage(message, 'user', 'therapistMessages');
+            therapistInput.value = '';
+            therapistInput.style.height = 'auto';
+
+            // Save message to localStorage for therapist to see
+            const messages = JSON.parse(localStorage.getItem('therapistMessages') || '[]');
+            const newMessage = {
+                id: Date.now().toString(),
+                patientId: user.id,
+                patientName: user.fullName,
+                patientEmail: user.email,
+                message: message,
+                sentAt: new Date().toISOString(),
+                sender: 'patient',
+                read: false,
+                replies: []
+            };
+
+            messages.unshift(newMessage);
+            localStorage.setItem('therapistMessages', JSON.stringify(messages));
+
+            // Show confirmation
+            setTimeout(() => {
+                addMessage("Your message has been sent to available therapists. You'll receive a response within 24 hours. 📨", 'system', 'therapistMessages');
+            }, 500);
+        }
+
+        function addMessage(text, sender, containerId) {
+            const container = document.getElementById(containerId);
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+
+            let avatarIcon = '';
+            if (sender === 'assistant') {
+                avatarIcon = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                    </svg>
+                `;
+            } else if (sender === 'therapist') {
+                avatarIcon = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                `;
+            } else if (sender === 'user') {
+                avatarIcon = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                `;
+            } else if (sender === 'system') {
+                avatar.style.background = 'var(--success)';
+                avatarIcon = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                `;
+            }
+
+            avatar.innerHTML = avatarIcon;
+
+            const contentWrapper = document.createElement('div');
+            const content = document.createElement('div');
+            content.className = 'message-content';
+            content.innerHTML = `<p style="margin: 0;">${text}</p>`;
+
+            const time = document.createElement('div');
+            time.className = 'message-time';
+            time.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+            contentWrapper.appendChild(content);
+            contentWrapper.appendChild(time);
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(contentWrapper);
+
+            const typingIndicator = container.querySelector('.typing-indicator');
+            if (typingIndicator) {
+                container.insertBefore(messageDiv, typingIndicator);
+            } else {
+                container.appendChild(messageDiv);
+            }
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function generateAIResponse(userMessage) {
+            const msg = userMessage.toLowerCase();
+
+            // AI Response patterns (similar to existing ai-chat.html)
+            const responses = {
+                greeting: [
+                    "Hello! 😊 How can I help you today?",
+                    "Hi there! I'm here to support you. What's on your mind?",
+                ],
+                assessment: [
+                    "Great question! We offer three assessments: PHQ-9 (depression), GAD-7 (anxiety), and PCL-5 (PTSD). Would you like to start one from your dashboard?",
+                    "Our assessments are quick, confidential, and clinically validated. You can access them from your dashboard anytime!",
+                ],
+                anxiety: [
+                    "I understand anxiety can be overwhelming. Try deep breathing: inhale for 4 counts, hold for 4, exhale for 4. Would you like to take our GAD-7 anxiety assessment?",
+                    "Anxiety is very common and treatable. Our GAD-7 assessment can help identify your anxiety level. You can also speak with a therapist for personalized support.",
+                ],
+                crisis: [
+                    "I'm concerned about you. Please reach out for immediate help:\n☎️ Samaritans: 116 123 (24/7)\n☎️ Emergency: 999\nYou don't have to face this alone. 💙",
+                ],
+                therapy: [
+                    "Therapy can be really beneficial! I can help you send a message to a therapist right now. Would you like to do that?",
+                    "Professional support is available through our platform. You can message a therapist directly in the Therapist Chat section!",
+                ],
+                default: [
+                    "I'm here to help! Could you tell me more about what you need? I can assist with information about assessments, mental health resources, or connecting you with a therapist.",
+                    "Thanks for reaching out. What would be most helpful for you right now: information about assessments, mental health tips, or speaking with a therapist?",
+                ]
+            };
+
+            if (msg.match(/^(hi|hello|hey)/)) {
+                return responses.greeting[Math.floor(Math.random() * responses.greeting.length)];
+            }
+            if (msg.match(/(suicidal|kill myself|end it|die|want to die)/)) {
+                return responses.crisis[0];
+            }
+            if (msg.match(/(anxious|anxiety|worried|panic|stressed)/)) {
+                return responses.anxiety[Math.floor(Math.random() * responses.anxiety.length)];
+            }
+            if (msg.match(/(assessment|test|questionnaire|phq|gad|pcl)/)) {
+                return responses.assessment[Math.floor(Math.random() * responses.assessment.length)];
+            }
+            if (msg.match(/(therapy|therapist|counseling|professional help)/)) {
+                return responses.therapy[Math.floor(Math.random() * responses.therapy.length)];
+            }
+
+            return responses.default[Math.floor(Math.random() * responses.default.length)];
+        }
+
+        function shouldContactTherapist(message) {
+            const msg = message.toLowerCase();
+            // Suggest therapist contact for serious issues
+            return msg.match(/(can't cope|struggling|severe|really bad|very anxious|depressed|need help)/);
+        }
+
+        // Load existing therapist messages (from backend in real implementation)
+        // For demo, we'll start with empty state
+    </script>
+</body>
+
+</html>

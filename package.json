@@ -1,0 +1,35 @@
+{
+  "name": "mindvoice-mental-health-platform",
+  "version": "1.0.0",
+  "description": "Voice-enabled mental health assessment platform with PHQ-9, GAD-7, and PCL-5 questionnaires",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js",
+    "install-deps": "npm install"
+  },
+  "keywords": [
+    "mental-health",
+    "voice-assessment",
+    "questionnaire",
+    "phq9",
+    "gad7",
+    "pcl5",
+    "healthcare"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "better-sqlite3": "^9.2.2",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

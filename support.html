@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MindVoice Support - Crisis resources, helplines, and self-help information">
+    <title>Support Resources - MindVoice</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </div>
+
+    <nav class="navbar glass-card"
+        style="position: sticky; top: var(--spacing-lg); margin: var(--spacing-lg) auto; max-width: 1200px; border-radius: var(--radius-xl); z-index: 1000;">
+        <div class="nav-content">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                </svg>
+                <span>MindVoice</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="support.html" class="nav-link" style="color: var(--primary);">Support</a>
+
+                <!-- Show when logged OUT -->
+                <span id="authButtons">
+                    <a href="login.html" class="btn-secondary">Login</a>
+                    <a href="register.html" class="btn-primary">Get Started</a>
+                </span>
+
+                <!-- Show when logged IN -->
+                <span id="userButtons" style="display: none; align-items: center; gap: var(--spacing-md);">
+                    <span id="userGreeting"
+                        style="color: var(--text-primary); font-weight: 500; font-size: var(--font-size-sm);"></span>
+                    <a href="dashboard.html" class="btn-outline">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 18px; height: 18px;">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <button onclick="logout()" class="btn-danger" style="border: none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 18px; height: 18px;">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Logout
+                    </button>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="results-container">
+        <div class="results-content">
+            <!-- Header -->
+            <div class="results-header">
+                <h1>Support Resources</h1>
+                <p style="color: var(--text-secondary); margin: 0; font-size: var(--font-size-lg);">
+                    If you're in crisis or need immediate help, support is available 24/7
+                </p>
+            </div>
+
+            <!-- CRITICAL WARNING -->
+            <div class="glass-card"
+                style="padding: var(--spacing-3xl); background: linear-gradient(135deg, hsla(5, 75%, 55%, 0.15), hsla(25, 85%, 55%, 0.15)); border: 3px solid var(--danger); margin-bottom: var(--spacing-2xl);">
+                <h2 style="color: var(--danger); margin-bottom: var(--spacing-lg); font-size: var(--font-size-3xl);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 32px; height: 32px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm);">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    This Platform is NOT for Emergency Situations
+                </h2>
+                <p
+                    style="color: var(--text-primary); font-size: var(--font-size-lg); line-height: 1.8; margin-bottom: var(--spacing-xl);">
+                    <strong>MindVoice is a screening tool only.</strong> If you are experiencing a mental health crisis,
+                    having thoughts of suicide or self-harm,
+                    or are in immediate danger, please contact emergency services immediately using the numbers below.
+                </p>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg);">
+                    <a href="tel:999" class="btn-danger"
+                        style="width: 100%; justify-content: center; font-size: var(--font-size-xl); padding: var(--spacing-xl) var(--spacing-2xl);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 24px; height: 24px;">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
+                        </svg>
+                        Call 999
+                        <span
+                            style="display: block; font-size: var(--font-size-sm); opacity: 0.9; margin-top: var(--spacing-xs);">Emergency
+                            Services</span>
+                    </a>
+                    <a href="tel:116123" class="btn-danger"
+                        style="width: 100%; justify-content: center; font-size: var(--font-size-xl); padding: var(--spacing-xl) var(--spacing-2xl);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 24px; height: 24px;">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
+                        </svg>
+                        Call 116 123
+                        <span
+                            style="display: block; font-size: var(--font-size-sm); opacity: 0.9; margin-top: var(--spacing-xs);">Samaritans
+                            (24/7)</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- UK Crisis Helplines -->
+            <div class="recommendations-section glass-card">
+                <h2 style="margin-bottom: var(--spacing-xl);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm); color: var(--primary);">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                        </path>
+                    </svg>
+                    UK Crisis Helplines
+                </h2>
+
+                <div class="recommendation-item">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--spacing-md);">
+                        <h3 style="margin: 0;">999 - Emergency Services</h3>
+                        <a href="tel:999" class="btn-danger">Call Now</a>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        For immediate life-threatening emergencies. Call if you or someone else is in immediate danger.
+                    </p>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;">
+                        <strong>Available:</strong> 24/7 | <strong>Response:</strong> Immediate
+                    </p>
+                </div>
+
+                <div class="recommendation-item">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--spacing-md);">
+                        <h3 style="margin: 0;">111 - NHS Urgent Care</h3>
+                        <a href="tel:111" class="btn-primary">Call 111</a>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        For urgent medical help or mental health support when it's not an emergency. NHS professionals
+                        can assess your needs and direct you to appropriate services.
+                    </p>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;">
+                        <strong>Available:</strong> 24/7 | <strong>Response:</strong> Immediate telephone assessment
+                    </p>
+                </div>
+
+                <div class="recommendation-item">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--spacing-md);">
+                        <h3 style="margin: 0;">Samaritans: 116 123</h3>
+                        <div style="display: flex; gap: var(--spacing-sm);">
+                            <a href="tel:116123" class="btn-primary">Call</a>
+                            <a href="mailto:jo@samaritans.org" class="btn-outline">Email</a>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        Confidential emotional support for anyone feeling down, experiencing distress, or struggling to
+                        cope.
+                        Trained volunteers listen without judgment.
+                    </p>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;">
+                        <strong>Available:</strong> 24/7, 365 days a year | <strong>Email:</strong> jo@samaritans.org
+                        (response within 24 hours)
+                    </p>
+                </div>
+
+                <div class="recommendation-item">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--spacing-md);">
+                        <h3 style="margin: 0;">SHOUT Crisis Text Line: 85258</h3>
+                        <a href="sms:85258" class="btn-primary">Text SHOUT to 85258</a>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        Free, confidential, 24/7 text support for anyone in crisis. Text "SHOUT" to 85258 to start a
+                        conversation with a trained crisis volunteer.
+                    </p>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;">
+                        <strong>Available:</strong> 24/7 | <strong>Method:</strong> Text messaging |
+                        <strong>Free</strong> on all major UK networks
+                    </p>
+                </div>
+
+                <div class="recommendation-item">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--spacing-md);">
+                        <h3 style="margin: 0;">CALM (Campaign Against Living Miserably): 0800 58 58 58</h3>
+                        <div style="display: flex; gap: var(--spacing-sm);">
+                            <a href="tel:08005858588" class="btn-primary">Call</a>
+                            <a href="https://www.thecalmzone.net/help/webchat/" target="_blank" class="btn-outline">Web
+                                Chat</a>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        Leading a movement against suicide, particularly focused on men's mental health. Confidential
+                        support via phone and webchat.
+                    </p>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;">
+                        <strong>Available:</strong> 5pm-midnight, every day | <strong>Webchat:</strong> Also available
+                        5pm-midnight
+                    </p>
+                </div>
+
+                <div class="recommendation-item">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--spacing-md);">
+                        <h3 style="margin: 0;">Mind Infoline: 0300 123 3393</h3>
+                        <div style="display: flex; gap: var(--spacing-sm);">
+                            <a href="tel:03001233393" class="btn-primary">Call</a>
+                            <a href="mailto:info@mind.org.uk" class="btn-outline">Email</a>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        Information and support for mental health problems. Can help you understand your diagnosis,
+                        treatment options, and local services.
+                    </p>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;">
+                        <strong>Available:</strong> Mon-Fri, 9am-6pm | <strong>Email:</strong> info@mind.org.uk
+                    </p>
+                </div>
+
+                <div class="recommendation-item" style="margin-bottom: 0;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--spacing-md);">
+                        <h3 style="margin: 0;">Papyrus HOPELINEUK (Under 35s): 0800 068 4141</h3>
+                        <div style="display: flex; gap: var(--spacing-sm);">
+                            <a href="tel:08000684141" class="btn-primary">Call</a>
+                            <a href="sms:07860039967" class="btn-outline">Text: 07860 039967</a>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        Confidential support and practical advice for young people under 35 who are experiencing
+                        thoughts of suicide,
+                        or anyone concerned about a young person.
+                    </p>
+                    <p style="color: var(--text-tertiary); font-size: var(--font-size-sm); margin: 0;">
+                        <strong>Available:</strong> Mon-Fri 10am-10pm, Weekends 2pm-10pm, Bank Holidays 2pm-10pm |
+                        <strong>Email:</strong> pat@papyrus-uk.org
+                    </p>
+                </div>
+            </div>
+
+            <!-- Self-Help Resources -->
+            <div class="interpretation-section glass-card">
+                <h2 style="margin-bottom: var(--spacing-xl);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm); color: var(--primary);">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    Self-Help Resources & Coping Strategies
+                </h2>
+
+                <div style="display: grid; gap: var(--spacing-lg); margin-top: var(--spacing-xl);">
+                    <div
+                        style="padding: var(--spacing-xl); background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                        <h3 style="margin-bottom: var(--spacing-md);">🌬️ Breathing Exercises</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                            When feeling anxious or overwhelmed, try the 4-7-8 breathing technique:
+                        </p>
+                        <ol style="color: var(--text-secondary); margin-left: var(--spacing-xl); line-height: 1.8;">
+                            <li>Breathe in through your nose for 4 seconds</li>
+                            <li>Hold your breath for 7 seconds</li>
+                            <li>Exhale slowly through your mouth for 8 seconds</li>
+                            <li>Repeat 4 times</li>
+                        </ol>
+                    </div>
+
+                    <div
+                        style="padding: var(--spacing-xl); background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                        <h3 style="margin-bottom: var(--spacing-md);">🧠 Grounding Technique (5-4-3-2-1)</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                            Use your senses to ground yourself in the present moment:
+                        </p>
+                        <ul style="color: var(--text-secondary); margin-left: var(--spacing-xl); line-height: 1.8;">
+                            <li><strong>5 things you can see</strong> - Look around and name them</li>
+                            <li><strong>4 things you can touch</strong> - Feel textures around you</li>
+                            <li><strong>3 things you can hear</strong> - Listen carefully</li>
+                            <li><strong>2 things you can smell</strong> - Notice scents in the air</li>
+                            <li><strong>1 thing you can taste</strong> - Focus on your mouth</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        style="padding: var(--spacing-xl); background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                        <h3 style="margin-bottom: var(--spacing-md);">📝 Journaling for Mental Health</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                            Writing down your thoughts and feelings can help process emotions:
+                        </p>
+                        <ul style="color: var(--text-secondary); margin-left: var(--spacing-xl); line-height: 1.8;">
+                            <li>Write for 10-15 minutes daily</li>
+                            <li>Don't worry about grammar or structure</li>
+                            <li>Express whatever comes to mind</li>
+                            <li>Try gratitude journaling - list 3 things you're grateful for each day</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        style="padding: var(--spacing-xl); background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                        <h3 style="margin-bottom: var(--spacing-md);">💪 Physical Wellness</h3>
+                        <ul style="color: var(--text-secondary); margin-left: var(--spacing-xl); line-height: 1.8;">
+                            <li><strong>Exercise:</strong> Even 10-15 minutes of walking can improve mood</li>
+                            <li><strong>Sleep:</strong> Aim for 7-9 hours, maintain regular sleep schedule</li>
+                            <li><strong>Nutrition:</strong> Regular meals, stay hydrated, limit caffeine and alcohol
+                            </li>
+                            <li><strong>Nature:</strong> Spend time outdoors when possible</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Online Resources -->
+            <div class="recommendations-section glass-card">
+                <h2 style="margin-bottom: var(--spacing-xl);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm); color: var(--primary);">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                        </path>
+                    </svg>
+                    Helpful Online Resources
+                </h2>
+
+                <div class="recommendation-item">
+                    <h3>NHS Mental Health Services</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        Access NHS resources, find local services, and get information about mental health conditions
+                        and treatments.
+                    </p>
+                    <a href="https://www.nhs.uk/mental-health/" target="_blank" class="btn-outline"
+                        style="display: inline-flex;">
+                        Visit NHS Mental Health →
+                    </a>
+                </div>
+
+                <div class="recommendation-item">
+                    <h3>Mind - Mental Health Charity</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        Information, advice, and support for mental health problems. Extensive resources on different
+                        conditions and treatments.
+                    </p>
+                    <a href="https://www.mind.org.uk/" target="_blank" class="btn-outline"
+                        style="display: inline-flex;">
+                        Visit Mind.org.uk →
+                    </a>
+                </div>
+
+                <div class="recommendation-item">
+                    <h3>Mental Health Foundation</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        UK charity dedicated to mental health research, resources, and advocacy.
+                    </p>
+                    <a href="https://www.mentalhealth.org.uk/" target="_blank" class="btn-outline"
+                        style="display: inline-flex;">
+                        Visit MentalHealth.org.uk →
+                    </a>
+                </div>
+
+                <div class="recommendation-item" style="margin-bottom: 0;">
+                    <h3>Rethink Mental Illness</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                        Support and advice for people living with mental illness, their families, and carers.
+                    </p>
+                    <a href="https://www.rethink.org/" target="_blank" class="btn-outline"
+                        style="display: inline-flex;">
+                        Visit Rethink.org →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Additional Support -->
+            <div class="glass-card"
+                style="padding: var(--spacing-2xl); background: linear-gradient(135deg, hsla(195, 85%, 50%, 0.1), hsla(260, 70%, 55%, 0.1)); border-left: 4px solid var(--primary);">
+                <h3 style="margin-bottom: var(--spacing-lg);">Need More Help?</h3>
+                <p style="color: var(--text-secondary); margin-bottom: var(--spacing-lg);">
+                    If you need additional support or have questions about mental health services:
+                </p>
+                <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+                    <a href="contact.html" class="btn-primary">
+                        Contact Us
+                    </a>
+                    <a href="register.html" class="btn-outline">
+                        Start Assessment
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" style="margin-top: var(--spacing-3xl);">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                    <span>MindVoice</span>
+                </div>
+                <p>Empowering mental health assessment through voice technology.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="support.html">Support</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Emergency Support (UK)</h4>
+                <p class="emergency-number">111 - NHS Urgent Care</p>
+                <p class="emergency-number">999 - Emergency Services</p>
+                <p class="emergency-number">116 123 - Samaritans</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MindVoice. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Update navigation based on login status
+        function updateNavigation() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+
+            const authButtons = document.getElementById('authButtons');
+            const userButtons = document.getElementById('userButtons');
+            const userGreeting = document.getElementById('userGreeting');
+
+            if (token && user) {
+                // User is logged in
+                authButtons.style.display = 'none';
+                userButtons.style.display = 'flex';
+
+                // Show user's name
+                const displayName = user.fullName || user.name || user.email.split('@')[0];
+                userGreeting.textContent = `Hello, ${displayName}`;
+            } else {
+                // User is logged out
+                authButtons.style.display = 'flex';
+                authButtons.style.gap = 'var(--spacing-sm)';
+                userButtons.style.display = 'none';
+            }
+        }
+
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', updateNavigation);
+    </script>
+</body>
+
+</html>

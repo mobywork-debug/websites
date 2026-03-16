@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Voice-guided mental health assessment">
+    <title>Assessment Demo - MindVoice</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Wider assessment container */
+        .questionnaire-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-2xl);
+        }
+
+        .questionnaire-card {
+            max-width: 100%;
+            width: 100%;
+        }
+
+        /* Exit button in top right */
+        .exit-assessment-btn {
+            position: fixed;
+            top: 100px;
+            right: var(--spacing-2xl);
+            z-index: 1000;
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-family: var(--font-body);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+        }
+
+        .exit-assessment-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.1);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .exit-assessment-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </div>
+
+    <div class="questionnaire-container">
+        <!-- Exit Assessment Button - Top Right -->
+        <button class="exit-assessment-btn" onclick="exitAssessment()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            Exit Assessment
+        </button>
+
+        <div class="questionnaire-card glass-card">
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+
+            <!-- Assessment Header -->
+            <div style="text-align: center; margin-bottom: var(--spacing-2xl);">
+                <h2 id="assessmentTitle" style="margin-bottom: var(--spacing-sm);"></h2>
+                <p id="assessmentDescription" style="color: var(--text-secondary); margin-bottom: 0;"></p>
+            </div>
+
+            <!-- Question Display -->
+            <div id="questionContainer">
+                <div class="question-number" id="questionNumber">Question 1 of 9</div>
+                <div class="question-text" id="questionText"></div>
+
+                <!-- Voice Controls -->
+                <div class="voice-controls">
+                    <button class="voice-button" id="voiceBtn" onclick="toggleVoice()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </button>
+                    <div class="voice-status" id="voiceStatus">Click microphone to speak your answer</div>
+                </div>
+
+                <div class="voice-transcript" id="voiceTranscript">
+                    Ready to listen...
+                </div>
+
+                <!-- Manual Answer Options -->
+                <div class="answer-options" id="answerOptions">
+                    <!-- Options will be populated by JavaScript -->
+                </div>
+
+                <!-- Navigation -->
+                <div class="question-actions">
+                    <button class="btn-outline" id="prevBtn" onclick="previousQuestion()" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 20px; height: 20px;">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        Previous
+                    </button>
+                    <button class="btn-outline" onclick="readQuestionAloud()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 20px; height: 20px;">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                        Repeat Question
+                    </button>
+                    <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
+                        Next
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 20px; height: 20px;">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Help Text -->
+                <div
+                    style="text-align: center; margin-top: var(--spacing-xl); padding: var(--spacing-lg); background: var(--bg-secondary); border-radius: var(--radius-md);">
+                    <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin: 0;">
+                        💡 <strong>Tip:</strong> You can use your voice or click the options below.
+                        If you need clarification, click "Repeat Question" to hear it again.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Completion Screen (Hidden initially) -->
+            <div id="completionContainer" style="display: none; text-align: center; padding: var(--spacing-3xl) 0;">
+                <div
+                    style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--success), hsl(145, 65%, 40%)); border-radius: var(--radius-full); margin: 0 auto var(--spacing-xl); display: flex; align-items: center; justify-content: center; animation: pulse 2s ease-in-out infinite;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"
+                        style="width: 48px; height: 48px;">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <h2 style="margin-bottom: var(--spacing-md);">Assessment Complete!</h2>
+                <p style="color: var(--text-secondary); margin-bottom: var(--spacing-2xl);">
+                    Great job completing the assessment. Let's see your results.
+                </p>
+                <div style="display: flex; justify-content: center; gap: var(--spacing-md);">
+                    <button class="btn-outline" onclick="window.location.href='demo-dashboard.html'">
+                        Try Another
+                    </button>
+                    <button class="btn-primary" onclick="viewDemoResults()">
+                        View Results
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/questionnaires.js"></script>
+    <script src="js/voice.js"></script>
+    <script>
+        let voiceHandler = null;
+        let currentQuestionnaire = null;
+
+        // Initialize Assessment (NO AUTH REQUIRED FOR DEMO)
+        function initializeAssessment() {
+            // Get assessment type from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const assessmentType = urlParams.get('type') || 'phq9';
+
+            // Load questionnaire data
+            if (typeof questionnaires === 'undefined') {
+                alert('Error loading questionnaire data');
+                window.location.href = 'demo-dashboard.html';
+                return;
+            }
+
+            currentQuestionnaire = questionnaires[assessmentType];
+            if (!currentQuestionnaire) {
+                alert('Invalid assessment type');
+                window.location.href = 'demo-dashboard.html';
+                return;
+            }
+
+            // Initialize voice handler
+            voiceHandler = new VoiceAssessmentHandler(currentQuestionnaire);
+
+            // Update header
+            document.getElementById('assessmentTitle').textContent = currentQuestionnaire.name;
+            document.getElementById('assessmentDescription').textContent = currentQuestionnaire.description;
+
+            // Load voices for speech synthesis
+            if (window.speechSynthesis) {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = () => {
+                    window.speechSynthesis.getVoices();
+                };
+            }
+
+            // Display first question
+            displayQuestion();
+
+            // Read welcome message and first question
+            setTimeout(() => {
+                voiceHandler.speak(`Welcome to the ${currentQuestionnaire.fullName}. Let's begin.`, () => {
+                    setTimeout(() => {
+                        voiceHandler.readQuestion();
+                    }, 1000);
+                });
+            }, 500);
+        }
+
+        function displayQuestion() {
+            const question = voiceHandler.getCurrentQuestion();
+            const questionIndex = voiceHandler.currentQuestionIndex;
+
+            // Update progress
+            const progress = voiceHandler.getProgress();
+            document.getElementById('progressFill').style.width = `${progress}%`;
+
+            // Update question number
+            document.getElementById('questionNumber').textContent =
+                `Question ${questionIndex + 1} of ${currentQuestionnaire.questions.length}`;
+
+            // Update question text
+            document.getElementById('questionText').textContent = question.conversational;
+
+            // Display answer options
+            const optionsContainer = document.getElementById('answerOptions');
+            optionsContainer.innerHTML = currentQuestionnaire.options.map(option => `
+                <div class="answer-option" data-value="${option.value}" onclick="selectAnswerOption(${option.value})">
+                    <span class="option-text">${option.text}</span>
+                    <span class="option-value">${option.value}</span>
+                </div>
+            `).join('');
+
+            // Reset transcript
+            voiceHandler.updateTranscript('Ready to listen...');
+
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = questionIndex === 0;
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function selectAnswerOption(value) {
+            voiceHandler.selectAnswer(value);
+        }
+
+        function toggleVoice() {
+            if (voiceHandler.isListening) {
+                voiceHandler.stopListening();
+            } else {
+                voiceHandler.startListening();
+            }
+        }
+
+        function readQuestionAloud() {
+            voiceHandler.readQuestion();
+        }
+
+        function nextQuestion() {
+            const selectedOption = document.querySelector('.answer-option.selected');
+            if (!selectedOption) {
+                alert('Please select an answer before continuing.');
+                return;
+            }
+
+            const answerValue = parseInt(selectedOption.dataset.value);
+            const hasMore = voiceHandler.nextQuestion(answerValue);
+
+            if (hasMore) {
+                displayQuestion();
+                setTimeout(() => {
+                    voiceHandler.readQuestion();
+                }, 500);
+            } else {
+                showCompletion();
+            }
+        }
+
+        function previousQuestion() {
+            if (voiceHandler.currentQuestionIndex > 0) {
+                // Remove last answer
+                voiceHandler.answers.pop();
+                voiceHandler.currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+
+        function showCompletion() {
+            document.getElementById('questionContainer').style.display = 'none';
+            document.getElementById('completionContainer').style.display = 'block';
+
+            voiceHandler.speak("You've completed the assessment. Click View Results to see your score and recommendations.");
+        }
+
+        function viewDemoResults() {
+            const results = voiceHandler.getResults();
+
+            // Save results to localStorage for the results page
+            localStorage.setItem('demoResults', JSON.stringify(results));
+
+            // Redirect to demo results page
+            window.location.href = 'demo-results.html';
+        }
+
+        function exitAssessment() {
+            const confirmExit = confirm('Are you sure you want to exit? Your progress will not be saved.');
+            if (confirmExit) {
+                window.location.href = 'demo-dashboard.html';
+            }
+        }
+
+        // Initialize theme toggle
+        function initTheme() {
+            const themeToggle = document.getElementById('themeToggle');
+            const savedTheme = localStorage.getItem('theme') || 'light';
+
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    const currentTheme = document.documentElement.getAttribute('data-theme');
+                    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+                    document.documentElement.setAttribute('data-theme', newTheme);
+                    localStorage.setItem('theme', newTheme);
+                });
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initializeAssessment();
+        });
+    </script>
+</body>
+
+</html>

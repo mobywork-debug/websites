@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your MindVoice account">
+    <title>Register - MindVoice</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .role-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .role-option {
+            position: relative;
+            padding: var(--spacing-xl);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-align: center;
+            background: var(--bg-secondary);
+        }
+
+        .role-option:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.2);
+        }
+
+        .role-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .role-option input[type="radio"]:checked+.role-content {
+            color: var(--primary);
+        }
+
+        .role-option input[type="radio"]:checked~.role-checkmark {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .role-option.selected {
+            border-color: var(--primary);
+            background: hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.1);
+        }
+
+        .role-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto var(--spacing-md);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .role-icon svg {
+            width: 30px;
+            height: 30px;
+            color: white;
+        }
+
+        .role-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .role-description {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .role-checkmark {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0);
+            transition: all var(--transition-base);
+        }
+
+        .role-checkmark svg {
+            width: 14px;
+            height: 14px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card glass-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                    <span>MindVoice</span>
+                </div>
+                <h1>Create Account</h1>
+                <p>Start your mental health journey today</p>
+            </div>
+
+            <form id="registerForm">
+                <!-- Role Selection -->
+                <div class="form-group">
+                    <label class="form-label" style="margin-bottom: var(--spacing-md);">I am a:</label>
+                    <div class="role-selector">
+                        <div class="role-option" onclick="selectRole('patient')">
+                            <input type="radio" name="role" value="patient" id="rolePatient" required>
+                            <div class="role-content">
+                                <div class="role-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <div class="role-title">Patient</div>
+                                <p class="role-description">I want to take mental health assessments</p>
+                            </div>
+                            <div class="role-checkmark">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="role-option" onclick="selectRole('therapist')">
+                            <input type="radio" name="role" value="therapist" id="roleTherapist" required>
+                            <div class="role-content">
+                                <div class="role-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg>
+                                </div>
+                                <div class="role-title">Therapist</div>
+                                <p class="role-description">I want to review patient assessments</p>
+                            </div>
+                            <div class="role-checkmark">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName" class="form-label">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" class="form-input" placeholder="John Doe" required
+                        autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required
+                        autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-input"
+                        placeholder="Minimum 8 characters" required minlength="8" autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="form-input"
+                        placeholder="Re-enter your password" required autocomplete="new-password">
+                </div>
+
+                <div class="form-group" style="margin-bottom: var(--spacing-xl);">
+                    <label style="display: flex; align-items: flex-start; gap: var(--spacing-sm); cursor: pointer;">
+                        <input type="checkbox" name="terms" id="terms" required style="margin-top: 4px;">
+                        <span style="font-size: var(--font-size-sm); color: var(--text-secondary); line-height: 1.5;">
+                            I agree to the <a href="#" style="color: var(--primary);">Terms of Service</a> and
+                            <a href="#" style="color: var(--primary);">Privacy Policy</a>. I understand that my
+                            information will be kept confidential and secure.
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary form-submit">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Sign in</a></p>
+                <p style="margin-top: var(--spacing-md);"><a href="index.html">← Back to home</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Role selection
+        function selectRole(role) {
+            // Update radio buttons
+            document.getElementById('rolePatient').checked = (role === 'patient');
+            document.getElementById('roleTherapist').checked = (role === 'therapist');
+
+            // Update visual selection
+            document.querySelectorAll('.role-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+        }
+
+        // Form submission
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const role = document.querySelector('input[name="role"]:checked')?.value;
+
+            // Validate role selection
+            if (!role) {
+                alert('Please select your role (Patient or Therapist)');
+                return;
+            }
+
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                alert('Passwords do not match. Please try again.');
+                return;
+            }
+
+            // Validate password strength
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters long.');
+                return;
+            }
+
+            // Create user object
+            const user = {
+                id: Date.now().toString(),
+                fullName,
+                email,
+                password: btoa(password), // Simple encoding (in production, use proper hashing)
+                role,
+                createdAt: new Date().toISOString()
+            };
+
+            // Store in localStorage (simulating backend)
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+            // Check if email already exists
+            if (users.find(u => u.email === email)) {
+                alert('Email already registered. Please use a different email or login.');
+                return;
+            }
+
+            // Add new user
+            users.push(user);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Auto-login the user
+            const userSession = {
+                id: user.id,
+                fullName: user.fullName,
+                email: user.email,
+                role: user.role
+            };
+            localStorage.setItem('currentUser', JSON.stringify(userSession));
+            localStorage.setItem('token', 'user_' + user.id); // Simple token
+
+            // Redirect based on role
+            if (role === 'therapist') {
+                window.location.href = 'admin.html'; // Therapists go to admin/review dashboard
+            } else {
+                window.location.href = 'dashboard.html'; // Patients go to assessment dashboard
+            }
+
+        });
+
+
+    </script>
+</body>
+
+</html>
